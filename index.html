@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>キノコストッパー｜大きくなるキノコを止めろ！</title>
-<meta name="claude:search" content="どんどん大きくなるキノコをタップで止めるリズム系アクションゲーム。リングがふちに重なる瞬間にタップすると大きく縮む。連打すると指が疲れて効かない。胞子から生える赤ちゃんキノコなど、5ステージ。塩・ストップ・ナメクジのアイテムと、キノコ図鑑つき。スマホでもPCでも遊べる。">
+<meta name="claude:search" content="どんどん大きくなるキャサリン（キノコ）を、リングが重なる瞬間にタップして止めるリズム系アクションゲーム。ステージは2つだけ。ステージ1は手ごわく、ステージ2はすさまじい速さで巨大化する無理ゲー。やられると「誰にもキャサリンは止められない」と表示される。塩・ストップ・ナメクジのアイテムあり。スマホでもPCでも遊べる。">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -271,16 +271,13 @@ function drawMush(g, x, gy, R, spi, o) {
 
 /* ================================================================ ステージ */
 const STG = [null,
-  { sp: 0, g: 0.034, bpm: 60, len: 26, spore: 0, burst: false, rain: false, weakK: 1, bg: 'day', hint: 'リングがキノコのふちに重なる瞬間に、画面のどこでもタップ！' },
-  { sp: 1, g: 0.034, bpm: 68, len: 30, spore: 4.4, burst: false, rain: false, weakK: 1, bg: 'day', hint: '胞子から赤ちゃんキノコが生える。小さいうちにペチッ！' },
-  { sp: 2, g: 0.034, bpm: 76, len: 30, spore: 5.0, burst: true, rain: true, weakK: 1, bg: 'night', hint: '夜は急に育つ。光ったら、すぐ来るぞ。' },
-  { sp: 3, g: 0.040, bpm: 84, len: 32, spore: 4.4, burst: false, rain: false, weakK: 0.45, bg: 'dusk', hint: 'キャサリンは手ごわい。「ジャスト」で止めろ。' },
-  { sp: 4, g: 0.046, bpm: 92, len: 36, spore: 3.0, burst: true, rain: true, weakK: 0.6, bg: 'royal', hint: 'キング降臨。全部入りだ！' }
+  { sp: 0, g: 0.05, bpm: 74, len: 38, spore: 3.6, burst: false, rain: true, weakK: 0.7, bg: 'dusk', hint: 'キャサリンが暴れだした。ジャストで止めろ！' },
+  { sp: 4, g: 0.24, bpm: 100, len: 45, spore: 1.9, burst: true, rain: true, weakK: 0.45, bg: 'royal', hint: '最終ステージ。キャサリンが本気を出した。……無理かもしれない。' }
 ];
 const DIFF = [
-  { name: 'ふつう', g: 1.0, bpm: 1.0, jw: 0.11, gw: 0.24, shrink: 1.0, fat: 1.0, fdec: 0.9, spore: 1.0, babyG: 1.0, combo: 2.2, len: 1.0, item: 1.0, bomb: 0, bombFrom: 9, tempo: 0, hold: 0.4, rage: 1.0, desc: '基本の難しさ。' },
-  { name: 'むずかしい', g: 1.3, bpm: 1.12, jw: 0.085, gw: 0.2, shrink: 0.88, fat: 1.25, fdec: 0.8, spore: 0.78, babyG: 1.25, combo: 1.8, len: 1.12, item: 1.25, bomb: 0.14, bombFrom: 3, tempo: 0, hold: 0.3, rage: 1.12, desc: '速い・ジャスト幅せまい・赤いリングは押すな。' },
-  { name: '鬼', g: 1.6, bpm: 1.24, jw: 0.065, gw: 0.16, shrink: 0.78, fat: 1.6, fdec: 0.7, spore: 0.62, babyG: 1.5, combo: 1.4, len: 1.25, item: 1.5, bomb: 0.22, bombFrom: 2, tempo: 1, hold: 0.2, rage: 1.25, desc: 'さらに速い・テンポが変わる・赤いリング多め。' }
+  { name: 'ふつう', g: 1.0, bpm: 1.0, jw: 0.11, gw: 0.24, shrink: 1.0, fat: 1.0, fdec: 0.9, spore: 1.0, babyG: 1.0, combo: 2.2, len: 1.0, item: 1.0, bomb: 0.08, bombFrom: 1, tempo: 0, hold: 0.4, rage: 1.0, desc: '基本の難しさ。' },
+  { name: 'むずかしい', g: 1.3, bpm: 1.12, jw: 0.085, gw: 0.2, shrink: 0.88, fat: 1.25, fdec: 0.8, spore: 0.78, babyG: 1.25, combo: 1.8, len: 1.12, item: 1.25, bomb: 0.16, bombFrom: 1, tempo: 0, hold: 0.3, rage: 1.12, desc: '速い・ジャスト幅せまい・赤いリングは押すな。' },
+  { name: '鬼', g: 1.6, bpm: 1.24, jw: 0.065, gw: 0.16, shrink: 0.78, fat: 1.6, fdec: 0.7, spore: 0.62, babyG: 1.5, combo: 1.4, len: 1.25, item: 1.5, bomb: 0.24, bombFrom: 1, tempo: 1, hold: 0.2, rage: 1.25, desc: 'さらに速い・テンポが変わる・赤いリング多め。' }
 ];
 const dif = () => DIFF[SV.diff];
 function stageCfg(n) { const b = stageBase(n), D = dif(); return Object.assign({}, b, { g: b.g * D.g, bpm: b.bpm * D.bpm, len: Math.round(b.len * D.len), spore: b.spore ? b.spore * D.spore : 0 }); }
@@ -540,6 +537,18 @@ function showClear() {
 function showOver() {
   const msgs = ['キノコに飲み込まれた…', 'もう少しだった！', 'キノコの勝ちだ…'];
   showOv(card('<h2>' + msgs[G.stage % 3] + '</h2><div class="stats"><div><span>スコア</span><b>' + G.score + '</b></div><div><span>ベスト（' + dif().name + '）' + (G.newBest ? '更新！' : '') + '</span><b>' + SV.bests[SV.diff] + '</b></div><div><span>到達ステージ</span><b>' + G.stage + '</b></div><div><span>ジャスト／赤ちゃん退治</span><b>' + G.stats.just + ' / ' + G.stats.babies + '</b></div></div><p class="lead">ヒント：連打せず、リングがふちに重なる瞬間を狙おう。大きい赤ちゃんキノコは先に退治。</p><div class="row">' + btn('start', 'もう一度') + btn('dex', '図鑑', 'sub') + btn('title', 'タイトルへ', 'sub') + '</div>'));
+}
+
+/* ===== 2ステージ制・誰にも止められない ===== */
+function dexHTML() { return '<div class="dex">' + [0, 4].map(i => { const s = SP[i], un = SV.maxStage >= (i === 0 ? 1 : 2); return '<div class="dc ' + (un ? '' : 'lock') + '"><img alt="" src="' + dexThumb(i) + '"><div><b>' + (un ? s.name : '？？？') + '</b><small>' + (un ? s.desc : 'ステージ2で会える') + '</small></div></div>'; }).join('') + '</div>'; }
+function showClear() {
+  const n = G.stage;
+  if (n < 2) { showOv(card('<h2>ステージ1 クリア！</h2><p>…と思ったのも束の間。</p><p class="lead">キャサリンの様子が、おかしい。</p><div class="stats"><div><span>クリアボーナス</span><b>+' + G.clearBonus + '</b></div><div><span>スコア</span><b>' + G.score + '</b></div></div><div class="row">' + btn('next', '最終ステージへ') + '</div>')); return; }
+  if (G.score > SV.bests[SV.diff]) { SV.bests[SV.diff] = G.score; G.newBest = true; } SV.best = Math.max(SV.best, G.score); persist();
+  showOv(cardS('<h2 style="letter-spacing:.2em">奇跡</h2><div class="story"><p>誰にも止められないはずのキャサリンが、止まった。</p><p>君は、世界を救った。</p></div><div class="stats"><div><span>スコア</span><b>' + G.score + '</b></div><div><span>ベスト（' + dif().name + '）' + (G.newBest ? '更新！' : '') + '</span><b>' + SV.bests[SV.diff] + '</b></div></div><div class="row" style="justify-content:center">' + btn('start', 'もういちど') + btn('title', 'ホームへ', 'sub') + '</div>'));
+}
+function showOver() {
+  showOv(cardS('<h2 style="letter-spacing:.1em;font-size:calc(var(--u)*21px);line-height:1.6">誰にもキャサリンは<br>止められない</h2><p class="lead" style="text-align:center">ステージ' + G.stage + 'で、飲み込まれた。</p><div class="stats"><div><span>スコア</span><b>' + G.score + '</b></div><div><span>ベスト（' + dif().name + '）' + (G.newBest ? '更新！' : '') + '</span><b>' + SV.bests[SV.diff] + '</b></div></div><div class="row" style="justify-content:center">' + btn('start', 'もういちど') + btn('title', 'ホームへ', 'sub') + '</div>'));
 }
 const ACTS = {
   start() { initAudio(); G.score = 0; G.bestCombo = 0; G.stats = { just: 0, taps: 0, babies: 0 }; G.itemHint = false; G.paused = false; hud.classList.remove('hidden'); home.classList.add('hidden'); hideOv(); hc = {}; beginStage(1); },
